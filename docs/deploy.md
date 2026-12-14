@@ -26,3 +26,9 @@ Quadlet: `deploy/openpak-ps4-update.container`; image `ghcr.io/openpak/ps4-updat
 
 OpenPak DNS must point every `<d|f|h><region>01.ps4.update.playstation.net` (regions au br cn eu hk jp kr mx
 ru sa tw uk us) at this service on port 80, for example through Traefik to `:8540`.
+
+## Process termination
+
+Send `SIGTERM` or `SIGINT` and allow at least ten seconds before forcing a stop.
+Allow active requests up to six seconds to finish. Long-lived connections can close at the deadline.
+Check the service logs before retrying interrupted writes.

@@ -78,10 +78,10 @@ func handler() http.Handler {
 }
 
 func main() {
+	listeners := newHTTPGroup()
+	defer listeners.stop()
 	addr := env("PS4_UPDATE_ADDR", ":8540")
 	slog.Info("listening", "addr", addr)
-	if err := http.ListenAndServe(addr, handler()); err != nil {
-		slog.Error("serve", "err", err)
-		os.Exit(1)
-	}
+	listeners.listen(&http.Server{Addr: addr, Handler: handler()})
+	listeners.wait()
 }
